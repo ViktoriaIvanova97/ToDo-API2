@@ -1,14 +1,48 @@
 import { Form, Input, message, Button, Select } from 'antd'
+import { useDispatch } from 'react-redux'
 import { useState } from 'react'
+import { register, login } from '../api/apiAuth'
+import { useNavigate } from 'react-router-dom'
 
 function Auth() {
   const [form] = Form.useForm()
   const [isRegister, setIsRegister] = useState(true)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+
+  const onRegister = async (value) => {
+    const result = await dispatch(register(value))
+
+    if (register.fulfilled.match(result)) {
+      message.success('Регистрация успешна')
+      navigate('/todo')
+    }
+
+    if (register.rejected.match(result)) {
+      message.success(result.payload)
+    }
+  }
+
+   const onLogin = async (value) => {
+    const result = await dispatch(register(value))
+
+    if (register.fulfilled.match(result)) {
+      message.success('Вход успешный')
+      navigate('/todo')
+    }
+
+    if (register.rejected.match(result)) {
+      message.success(result.payload)
+    }
+  }
 
   return (
-    <>
+    <div>
+      <Button onClick={() => setIsRegister(!isRegister)}>
+        {isRegister ? 'Уже есть профиль' : 'Зарегистрироваться'}
+      </Button>
       {isRegister ? (
-        <Form form={form} layout="vertical" onFinish={''}>
+        <Form form={form} layout="vertical" onFinish={onRegister}>
           <Form.Item
             label="Логин"
             name="username"
@@ -65,7 +99,7 @@ function Auth() {
           </Button>
         </Form>
       ) : (
-        <Form>
+        <Form form={form} layout="vertical" onFinish={onLogin}>
           <Form.Item
             label="email"
             name="email"
@@ -86,12 +120,12 @@ function Auth() {
           >
             <Input placeholder="Введите пароль" />
           </Form.Item>
+          <Button type="primary" htmlType="submit" block>
+            Войти
+          </Button>
         </Form>
       )}
-      <Button onClick={() => setIsRegister(!isRegister)}>
-        {isRegister ? 'Уже есть профиль' : 'Зарегистрироваться'}
-      </Button>
-    </>
+    </div>
   )
 }
 
