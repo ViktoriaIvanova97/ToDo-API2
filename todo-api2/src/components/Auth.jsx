@@ -23,15 +23,15 @@ function Auth() {
     }
   }
 
-   const onLogin = async (value) => {
-    const result = await dispatch(register(value))
+  const onLogin = async (value) => {
+    const result = await dispatch(login(value))
 
-    if (register.fulfilled.match(result)) {
+    if (login.fulfilled.match(result)) {
       message.success('Вход успешный')
       navigate('/todo')
     }
 
-    if (register.rejected.match(result)) {
+    if (login.rejected.match(result)) {
       message.success(result.payload)
     }
   }
