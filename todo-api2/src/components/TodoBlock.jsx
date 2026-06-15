@@ -3,7 +3,7 @@ import AllTasks from './AllTasks'
 
 function TodoBlock() {
   return (
-    <div>
+    <div className='todoBlock'>
       <h2>TODO</h2>
       <Input />
       <AllTasks />

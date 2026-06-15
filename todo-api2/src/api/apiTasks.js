@@ -36,11 +36,77 @@ export const addTask = createAsyncThunk(
           },
         }
       )
-      console.log(response.data);
-      
+
       return response.data
     } catch (error) {
       thunkAPI.rejectWithValue(error.response.data.message)
+    }
+  }
+)
+
+export const changeTask = createAsyncThunk(
+  'tasks/changeTask',
+  async ({ id, title }, thunkAPI) => {
+    try {
+      const token = localStorage.getItem('token')
+      const response = await axios.patch(
+        `https://todo-redev.onrender.com/api/todos/${id}`,
+        { title },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      )
+
+      return response.data
+    } catch (error) {
+      thunkAPI.rejectWithValue(error.response.data.message)
+    }
+  }
+)
+
+export const completedTask = createAsyncThunk(
+  'tasks/completedTask',
+  async ({ id, completed }, thunkAPI) => {
+    try {
+      const token = localStorage.getItem('token')
+      const response = await axios.patch(
+        `https://todo-redev.onrender.com/api/todos/${id}`,
+        { completed },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      )
+
+      return response.data
+    } catch (error) {
+      thunkAPI.rejectWithValue(error.response.data.message)
+    }
+  }
+)
+
+export const deletedTask = createAsyncThunk(
+  'task/deletedTask',
+  async (id, thunkAPI) => {
+    try {
+      const token = localStorage.getItem('token')
+      const response = await axios.delete(
+        `https://todo-redev.onrender.com/api/todos/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      )
+
+      return id
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response.data.message)
     }
   }
 )
