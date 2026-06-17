@@ -33,19 +33,20 @@ function AllTasks() {
     Promise.all(delTask.map((el) => dispatch(deletedTask(el.id))))
   }
 
+
   return (
     <div className="allTasks">
-      <div className="filtered">
+      <div className="todo-filters">
         <Button onClick={() => changeFilter('all')}>Все</Button>
         <Button onClick={() => changeFilter('active')}>Активные</Button>
         <Button onClick={() => changeFilter('completed')}>Выполненные</Button>
       </div>
-      <div>
+      <div className="todo-list">
         {filteredTasks.map((task) => (
           <Task key={task.id} task={task} />
         ))}
       </div>
-      <div>
+      <div className="todo-footer">
         <p>Осталось дел:{tasks.filter((task) => !task.completed).length}</p>
         <Button onClick={deleteAllCompleted}>Удалить выполненные</Button>
       </div>

@@ -7,6 +7,7 @@ function Task({ task }) {
   const dispatch = useDispatch()
   const [input, setInput] = useState(true)
   const [newValue, setNewValue] = useState('')
+  const [ignoreBlur, setIgnoreBlur] = useState(false)
   const inputRef = useRef(null)
 
   useEffect(() => {
@@ -32,13 +33,6 @@ function Task({ task }) {
     if (e.key === 'Escape') cancel()
   }
 
-  const changeValue = () => {
-    if (newValue) {
-      dispatch(changeTask({ id: task.id, title: newValue }))
-      setInput((input) => !input)
-    }
-  }
-
   const isCompleted = () => {
     dispatch(completedTask({ id: task.id, completed: !task.completed }))
   }
@@ -47,34 +41,50 @@ function Task({ task }) {
     dispatch(deletedTask(task.id))
   }
 
+
+
   return (
-    <div
-      style={{
-        display: 'flex',
-        textDecoration: task.completed ? 'line-through' : 'none',
-        opacity: task.completed ? 0.5 : 1,
-      }}
-    >
-      {input ? (
-        <>
-          {task.title}
-          <Button onClick={() => setInput((input) => !input)}>Изменить</Button>
-        </>
-      ) : (
-        <div>
-          <input
-            ref={inputRef}
-            type="text"
-            value={newValue}
-            onChange={(e) => setNewValue(e.target.value)}
-            onBlur={cancel}
-            onKeyDown={handleKeyDown}
-          />
-          <Button onClick={changeValue}>Обновить</Button>
-        </div>
-      )}
-      <Button onClick={isCompleted}>Выполненно</Button>
-      <Button onClick={deleteOneTask}>Удалить</Button>
+    <div className={`todo-item ${task.completed ? 'todo-completed' : ''}`}>
+      <div className="todo-text">
+        {input ? (
+          <>
+            {task.title}
+            <Button
+              onClick={() => {
+                setNewValue(task.title)
+                setInput(false)
+              }}
+            >
+              Изменить
+            </Button>
+            <Button onClick={isCompleted}>Выполнено</Button>
+            <Button onClick={deleteOneTask}>Удалить</Button>
+          </>
+        ) : (
+          <div className="todo-input-wrapper">
+            <input
+              className="todo-input"
+              ref={inputRef}
+              type="text"
+              value={newValue}
+              onChange={(e) => setNewValue(e.target.value)}
+              onBlur={() => {
+                if (!ignoreBlur) cancel()
+              }}
+              onKeyDown={handleKeyDown}
+            />
+            <Button
+              onMouseDown={() => setIgnoreBlur(true)}
+              onClick={() => {
+                save()
+                setIgnoreBlur(false)
+              }}
+            >
+              Обновить
+            </Button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

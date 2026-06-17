@@ -19,8 +19,9 @@ function Input() {
   }
 
   return (
-    <div className='input'>
+    <div className="todo-input-wrapper">
       <input
+        className="todo-input"
         type="text"
         value={value}
         onChange={(e) => {
@@ -28,7 +29,7 @@ function Input() {
           if (error) setError('')
         }}
       />
-      {error && <p>{error}</p>}
+      {error && <p className="todo-error">{error}</p>}
       <Button onClick={addNewTask}>Добавить</Button>
     </div>
   )

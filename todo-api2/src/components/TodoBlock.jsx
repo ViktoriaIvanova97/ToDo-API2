@@ -3,8 +3,8 @@ import AllTasks from './AllTasks'
 
 function TodoBlock() {
   return (
-    <div className='todoBlock'>
-      <h2>TODO</h2>
+    <div className='todo-container'>
+       <h1 className="todo-title">ToDo List</h1>
       <Input />
       <AllTasks />
     </div>
